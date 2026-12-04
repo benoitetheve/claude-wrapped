@@ -5,7 +5,10 @@ Ton année avec Claude, façon Spotify Wrapped :
 - ton **profil parmi 12**, chacun avec son petit personnage ;
 - une **carte au format story** (1080 × 1920) à poster.
 
-![Les 12 profils](docs/profils.png)
+<p align="center">
+  <img src="docs/carte-exemple.png" width="320" alt="Exemple de carte story Claude Wrapped : le profil Chef d'orchestre">
+  <br><em>Exemple : ma carte. Toi aussi, tu auras la tienne, avec ton personnage.</em>
+</p>
 
 ## Le lancer (2 minutes)
 
@@ -31,6 +34,8 @@ Le montant affiché est ce que ton usage aurait coûté **au tarif de l'API**, p
 ## Les 12 profils
 
 Le profil est calculé de la même façon pour tout le monde. Tu peux donc comparer le tien.
+
+![Les 12 profils et leurs personnages](docs/profils.png)
 
 | Profil | Ce qui le déclenche |
 |---|---|
