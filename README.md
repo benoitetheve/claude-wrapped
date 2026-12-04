@@ -6,7 +6,7 @@ Ton année avec Claude, façon Spotify Wrapped :
 - une **carte au format story** (1080 × 1920) à poster.
 
 <p align="center">
-  <img src="docs/carte-exemple.png" width="320" alt="Exemple de carte story Claude Wrapped : le profil Chef d'orchestre">
+  <img src="docs/ma-carte.png" width="320" alt="Exemple de carte story Claude Wrapped : le profil Crameur de tokens">
   <br><em>Exemple : ma carte. Toi aussi, tu auras la tienne, avec ton personnage.</em>
 </p>
 
