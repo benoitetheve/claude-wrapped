@@ -2,7 +2,7 @@
 
 Ton année avec Claude, façon Spotify Wrapped :
 - 21 slides animées (heures passées, messages, mot préféré, bilan politesse, série record, connecteurs, et la valeur de ton année au tarif de l'API) ;
-- ton **profil parmi 17** (du Noctambule au Crameur de tokens), chacun avec son petit personnage ;
+- ton **profil parmi 17** (du Noctambule au Crameur de tokens), chacun avec son personnage en pixel art ;
 - une **carte au format story** (1080 × 1920) à poster.
 
 <p align="center">

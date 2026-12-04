@@ -47,7 +47,7 @@ h1 + p, h1 + .lead { margin-top: 24px; }
 .stat .small { margin-top: 8px; }
 .circle { position: absolute; border-radius: 50%; }
 .char { position: absolute; }
-.char svg { display: block; width: 100%; height: auto; }
+.char svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
 
 /* Cards */
 .card { border-radius: 32px; padding: 40px 44px; display: flex; flex-direction: column; gap: 12px; }

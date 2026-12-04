@@ -143,7 +143,7 @@
     g.fillText(C.subtitle || '', 84, 346);
     /* the character, on a cream disc */
     circle(g, 540, 650, 250, '#F7F1E7');
-    if (charImg) g.drawImage(charImg, 270, 410, 540, 493);
+    if (charImg) { g.imageSmoothingEnabled = false; g.drawImage(charImg, 270, 410, 540, 493); g.imageSmoothingEnabled = true; }
     g.fillStyle = '#FF6B3D'; g.font = '700 30px ' + BODY;
     if ('letterSpacing' in g) g.letterSpacing = '5px';
     g.textAlign = 'center'; g.fillText((C.profileLabel || '').toUpperCase(), 540, 976); g.textAlign = 'left';
