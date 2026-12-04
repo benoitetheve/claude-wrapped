@@ -16,7 +16,7 @@ Ton année avec Claude, façon Spotify Wrapped :
    Un chat classique sur claude.ai ou Cowork ne marchera pas : ils ne peuvent pas lire ton historique.
 2. Colle ce message :
 
-   > Installe le skill Claude Wrapped depuis https://github.com/WallBen/claude-wrapped, puis fais mon Claude Wrapped
+   > Installe le skill Claude Wrapped depuis https://github.com/benoitetheve/claude-wrapped, puis fais mon Claude Wrapped
 
 Claude installe le skill, lit ton historique, te demande ton abonnement et ouvre ton Wrapped.
 
@@ -64,19 +64,19 @@ Le dépôt est le dossier du skill. Il va dans `~/.claude/skills/claude-wrapped`
 Avec git :
 
 ```bash
-git clone https://github.com/WallBen/claude-wrapped ~/.claude/skills/claude-wrapped
+git clone https://github.com/benoitetheve/claude-wrapped ~/.claude/skills/claude-wrapped
 ```
 
 Sans git :
 
 ```bash
-mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -L -o cw.zip https://github.com/WallBen/claude-wrapped/archive/refs/heads/main.zip && unzip -q cw.zip && rm -rf claude-wrapped && mv claude-wrapped-main claude-wrapped && rm cw.zip
+mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -L -o cw.zip https://github.com/benoitetheve/claude-wrapped/archive/refs/heads/main.zip && unzip -q cw.zip && rm -rf claude-wrapped && mv claude-wrapped-main claude-wrapped && rm cw.zip
 ```
 
 Ensuite, suis `SKILL.md`. Si la session en cours ne voit pas encore le skill, lis `~/.claude/skills/claude-wrapped/SKILL.md` et applique-le directement.
 
 ---
 
-**English:** Claude Wrapped turns your local Claude Code and Cowork history into a year-in-review deck, a profile with its own character, and a story card. Open Claude Code and say: "Install the Claude Wrapped skill from https://github.com/WallBen/claude-wrapped, then make my Claude Wrapped". Everything runs on your machine.
+**English:** Claude Wrapped turns your local Claude Code and Cowork history into a year-in-review deck, a profile with its own character, and a story card. Open Claude Code and say: "Install the Claude Wrapped skill from https://github.com/benoitetheve/claude-wrapped, then make my Claude Wrapped". Everything runs on your machine.
 
 Fait par @benoitetheve. Licence MIT.

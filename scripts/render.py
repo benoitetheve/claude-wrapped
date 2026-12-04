@@ -523,7 +523,9 @@ class Deck(object):
                     'Your %s plan: about %s over these %s months. Paid back \u00d7%s.') % (
                     esc(plan.get('name') or ''), self.money(paid), self.n(months), self.n(ratio)))
         h += '</div>'
-        parts = [self.t('%s tokens de sortie, %s lus depuis le cache.', '%s output tokens, %s read from cache.') % (self.big(tk['output']), self.big(tk['cache_read']))]
+        parts = [self.t('%s tokens de sortie, %s lus depuis le cache.', '%s output tokens, %s read from cache.') % (self.big(tk['output']), self.big(tk['cache_read'])),
+                 self.t('Relus : avant chaque réponse et chaque action, Claude relit toute la conversation. C\'est normal, et ces tokens-là coûtent 10 fois moins cher.',
+                        'Re-read: before every reply and every action, Claude reads the whole conversation again. That is normal, and those tokens cost 10 times less.')]
         if tk.get('cost_from_app'):
             parts.append(self.t('Claude Code calcule lui-même le coût de chaque session au tarif public de l\'API : %s.',
                                 'Claude Code computes the cost of each session itself, at public API prices: %s.') % self.money(tk['cost_from_app']))
