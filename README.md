@@ -1,0 +1,72 @@
+# Claude Wrapped 🎁
+
+Ton année avec Claude, façon Spotify Wrapped :
+- 21 slides animées (heures passées, messages, mot préféré, bilan politesse, série record, connecteurs, et la valeur de ton année au tarif de l'API) ;
+- ton **profil parmi 12**, chacun avec son petit personnage ;
+- une **carte au format story** (1080 × 1920) à poster.
+
+![Les 12 profils](docs/profils.png)
+
+## Le lancer (2 minutes)
+
+1. Ouvre l'app Claude sur ton ordi, onglet **Code**. Ou lance `claude` dans un terminal.
+   Un chat classique sur claude.ai ou Cowork ne marchera pas : ils ne peuvent pas lire ton historique.
+2. Colle ce message :
+
+   > Installe le skill Claude Wrapped depuis https://github.com/WallBen/claude-wrapped, puis fais mon Claude Wrapped
+
+Claude installe le skill, lit ton historique, te demande ton abonnement et ouvre ton Wrapped.
+
+## Tout reste sur ton ordi
+
+- Les scripts tournent en local, avec Python 3 et rien d'autre à installer.
+- Ton historique n'est envoyé nulle part. Le deck charge seulement deux polices depuis Google Fonts quand tu l'ouvres.
+- Le Wrapped est rangé dans `~/claude-wrapped-<année>/`. Le fichier `prompts.json` contient une copie de tes messages : il ne sert qu'à compter tes phrases, et tu peux le supprimer ensuite.
+
+**Ce qui est compté :** Claude Code (terminal et onglet Code de l'app) et Cowork, sur cet ordinateur.
+**Ce qui ne l'est pas :** les conversations sur claude.ai (web et mobile), et tes autres ordinateurs.
+
+Le montant affiché est ce que ton usage aurait coûté **au tarif de l'API**, pas ce que tu as payé avec un abonnement.
+
+## Les 12 profils
+
+Le profil est calculé de la même façon pour tout le monde. Tu peux donc comparer le tien.
+
+| Profil | Ce qui le déclenche |
+|---|---|
+| Le Noctambule | Beaucoup de messages entre minuit et 5 h |
+| L'Automatiseur | Beaucoup de tâches planifiées |
+| Le Chef d'orchestre | Beaucoup de connecteurs branchés |
+| Le Lève-tôt | Beaucoup de messages entre 5 h et 9 h |
+| Le Pro du week-end | Beaucoup de messages le week-end |
+| Le Marathonien | Une longue série de jours d'affilée |
+| L'Explorateur | Beaucoup de recherches web et de navigation |
+| Le Conteur | Des messages très longs |
+| Le Minimaliste | Des messages très courts |
+| Le Curieux | Beaucoup de questions |
+| Le Bâtisseur | Beaucoup de code écrit |
+| L'Étoile montante | Moins de 150 messages |
+
+## Installation (pour Claude, ou à la main)
+
+Le dépôt est le dossier du skill. Il va dans `~/.claude/skills/claude-wrapped` (sous Windows : `%USERPROFILE%\.claude\skills\claude-wrapped`).
+
+Avec git :
+
+```bash
+git clone https://github.com/WallBen/claude-wrapped ~/.claude/skills/claude-wrapped
+```
+
+Sans git :
+
+```bash
+mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -L -o cw.zip https://github.com/WallBen/claude-wrapped/archive/refs/heads/main.zip && unzip -q cw.zip && rm -rf claude-wrapped && mv claude-wrapped-main claude-wrapped && rm cw.zip
+```
+
+Ensuite, suis `SKILL.md`. Si la session en cours ne voit pas encore le skill, lis `~/.claude/skills/claude-wrapped/SKILL.md` et applique-le directement.
+
+---
+
+**English:** Claude Wrapped turns your local Claude Code and Cowork history into a year-in-review deck, a profile with its own character, and a story card. Open Claude Code and say: "Install the Claude Wrapped skill from https://github.com/WallBen/claude-wrapped, then make my Claude Wrapped". Everything runs on your machine.
+
+Fait par @benoitetheve. Licence MIT.
