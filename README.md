@@ -2,7 +2,7 @@
 
 Ton année avec Claude, façon Spotify Wrapped :
 - 21 slides animées (heures passées, messages, mot préféré, bilan politesse, série record, connecteurs, et la valeur de ton année au tarif de l'API) ;
-- ton **profil parmi 12**, chacun avec son petit personnage ;
+- ton **profil parmi 17** (du Noctambule au Crameur de tokens), chacun avec son petit personnage ;
 - une **carte au format story** (1080 × 1920) à poster.
 
 <p align="center">
@@ -31,14 +31,19 @@ Claude installe le skill, lit ton historique, te demande ton abonnement et ouvre
 
 Le montant affiché est ce que ton usage aurait coûté **au tarif de l'API**, pas ce que tu as payé avec un abonnement.
 
-## Les 12 profils
+## Les 17 profils
 
 Le profil est calculé de la même façon pour tout le monde. Tu peux donc comparer le tien.
 
-![Les 12 profils et leurs personnages](docs/profils.png)
+![Les 17 profils et leurs personnages](docs/profils.png)
 
 | Profil | Ce qui le déclenche |
 |---|---|
+| Le Crameur de tokens | Une grosse facture au tarif de l'API |
+| L'Accro | Énormément d'heures passées avec Claude |
+| Le Flemmard de luxe | Une ligne de ta part, des dizaines d'actions de Claude |
+| Le Petit Dictateur | Tu coupes souvent Claude en pleine phrase |
+| Le Charretier | Beaucoup de gros mots |
 | Le Noctambule | Beaucoup de messages entre minuit et 5 h |
 | L'Automatiseur | Beaucoup de tâches planifiées |
 | Le Chef d'orchestre | Beaucoup de connecteurs branchés |

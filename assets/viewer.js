@@ -170,8 +170,15 @@
       g.fillStyle = i === 0 ? '#B83A0E' : '#16120E'; fitFont(g, stats[i][1], 380, 72, '700', HEAD);
       g.fillText(stats[i][1], x, yy + 76);
     }
-    g.fillStyle = '#BDB3A6'; g.font = '700 34px ' + BODY;
-    g.textAlign = 'center'; g.fillText(C.credit || 'Claude Wrapped', 540, 1864); g.textAlign = 'left';
+    g.textAlign = 'center';
+    if (C.creditLabel) {
+      g.fillStyle = '#BDB3A6'; g.font = '400 30px ' + BODY; g.fillText(C.creditLabel, 540, 1834);
+      g.fillStyle = '#F7F1E7'; fitFont(g, C.creditLink || '', 900, 38, '700', BODY); g.textAlign = 'center';
+      g.fillText(C.creditLink || '', 540, 1880);
+    } else {
+      g.fillStyle = '#BDB3A6'; g.font = '700 34px ' + BODY; g.fillText(C.creditLink || 'Claude Wrapped', 540, 1864);
+    }
+    g.textAlign = 'left';
     return c;
   }
   function makeCard() {

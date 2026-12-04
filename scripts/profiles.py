@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Claude Wrapped: the 12 profiles, one character each.
+"""Claude Wrapped: the 17 profiles, one character each.
 
 The profile is computed, not chosen: everyone with the same habits gets the same profile, so people can compare
 ("I'm a Night Owl, you?"). Each signal gets a score: below its threshold `lo` it is under 1; at `lo` it is 1, and
@@ -12,6 +12,16 @@ import math
 
 # id, FR title, EN title, FR short, EN short, FR tagline, EN tagline
 CATALOG = [
+    ('crameur', 'Le Crameur de tokens', 'The Token Burner', 'Crameur de tokens', 'Token Burner',
+     'Quelque part, un datacenter tourne rien que pour toi.', 'Somewhere, a datacenter is running just for you.'),
+    ('accro', 'L\u2019Accro', 'The Addict', 'Accro', 'Addict',
+     'Claude te voit plus souvent que ta famille.', 'Claude sees you more often than your family does.'),
+    ('flemmard', 'Le Flemmard de luxe', 'The Luxury Slacker', 'Flemmard de luxe', 'Luxury Slacker',
+     'Tu \u00e9cris une ligne, Claude fait la journ\u00e9e.', 'You write one line, Claude does the whole day.'),
+    ('dictateur', 'Le Petit Dictateur', 'The Tiny Tyrant', 'Petit Dictateur', 'Tiny Tyrant',
+     'Tu coupes Claude en pleine phrase. Il a pris l\u2019habitude.', 'You cut Claude off mid-sentence. It\u2019s used to it.'),
+    ('charretier', 'Le Charretier', 'The Sailor Mouth', 'Charretier', 'Sailor Mouth',
+     'Tu parles \u00e0 Claude comme \u00e0 ton imprimante. Il ne t\u2019en veut pas.', 'You talk to Claude like it\u2019s your printer. No hard feelings.'),
     ('noctambule', 'Le Noctambule', 'The Night Owl', 'Noctambule', 'Night Owl',
      'Quand tout le monde dort, toi tu construis avec Claude.', 'While everyone sleeps, you build with Claude.'),
     ('automatiseur', 'L’Automatiseur', 'The Automator', 'Automatiseur', 'Automator',
@@ -41,6 +51,11 @@ BY_ID = {c[0]: c for c in CATALOG}
 
 # id -> (lo, hi): where the signal starts to count, and where it is extreme
 RANGES = {
+    'crameur': (1500, 60000),          # API-equivalent value, USD
+    'accro': (250, 2000),              # hours together
+    'flemmard': (25, 150),             # Claude actions per message you typed
+    'dictateur': (2, 12),              # times you interrupted Claude, per 100 messages
+    'charretier': (4, 40),             # swear words per 1000 messages
     'noctambule': (0.10, 0.35),        # share of messages between midnight and 5 am
     'automatiseur': (20, 1500),        # scheduled task runs
     'chef_orchestre': (5, 40),         # connectors used
@@ -59,7 +74,13 @@ def signals(s):
     msgs = max(1, s['volume']['messages'])
     hrs = s.get('hours') or [0] * 24
     med = max(1, s['volume'].get('median_chars') or 1)
+    pol = s['politeness']
     return {
+        'crameur': s['tokens']['cost_usd'],
+        'accro': s['time']['hours'],
+        'flemmard': s['claude']['actions'] / msgs,
+        'dictateur': 100 * pol.get('interrupts', 0) / msgs,
+        'charretier': 1000 * sum((pol.get('swears') or {}).values()) / msgs,
         'noctambule': s['night']['share'],
         'automatiseur': s['time']['scheduled_runs'],
         'chef_orchestre': len(s.get('connectors') or []),

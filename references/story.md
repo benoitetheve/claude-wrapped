@@ -20,7 +20,7 @@ Regexes are Python syntax, case-insensitive. In JSON, double each backslash: `"\
 | `projects` | list of `{name, match}` | Groups conversations by regex over `title + folder`. The first group that matches wins. Hours, messages and conversation counts are computed. |
 | `phrases.signature` | `{label, regex}` | "Ton mot préféré : « go », 356 fois." The label is shown in quotes. The regex is counted over all messages. |
 | `phrases.chips` | list of `{label, regex}` | Up to 6 tiles under the signature, shown from the highest count down. Tiles with a count of 0 are dropped. |
-| `profile` | `{id}` | Leave it out: the profile is computed (see `scripts/profiles.py`). Set an id only if the user asks for another profile: `noctambule`, `automatiseur`, `chef_orchestre`, `leve_tot`, `weekend`, `marathonien`, `explorateur`, `conteur`, `minimaliste`, `curieux`, `batisseur`, `etoile`. |
+| `profile` | `{id}` | Leave it out: the profile is computed (see `scripts/profiles.py`). Set an id only if the user asks for another profile: `crameur`, `accro`, `flemmard`, `dictateur`, `charretier`, `noctambule`, `automatiseur`, `chef_orchestre`, `leve_tot`, `weekend`, `marathonien`, `explorateur`, `conteur`, `minimaliste`, `curieux`, `batisseur`, `etoile`. |
 | `discreet` | `true` | No project, conversation or file name anywhere. For decks that will be filmed or posted. |
 | `plan` | `{name, monthly_usd}` | Adds "Ton abonnement Max : environ 2 000 $ sur ces 10 mois. Rentabilisé ×26." Only shown when the ratio is at least 1.5. |
 | `connector_names` | `{id or current name: new name}` | Renames connectors. Entries that end up with the same name are merged. |

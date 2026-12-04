@@ -1,6 +1,6 @@
 ---
 name: claude-wrapped
-description: Builds the user's "Claude Wrapped", a Spotify-Wrapped-style recap of their year with Claude made from the local history of Claude Code and Cowork on their computer. It covers messages, hours together, top projects, marathon session, record day, streak, favorite phrases, politeness, connectors and the API-equivalent cost. It also gives them one of 12 profiles, each with its own little character. The output is an animated 21-slide HTML deck plus a 9:16 story card with their character, to share. Use it whenever someone asks for their Claude Wrapped, a recap or review of their year (or month) with Claude, or how much they used or "spent" on Claude. French requests count too ("fais mon Claude Wrapped", "mon année avec Claude", "mon bilan Claude", "combien j'ai dépensé en Claude"). Use it for any request for stats about their own Claude Code or Cowork usage, even without the word "Wrapped".
+description: Builds the user's "Claude Wrapped", a Spotify-Wrapped-style recap of their year with Claude made from the local history of Claude Code and Cowork on their computer. It covers messages, hours together, top projects, marathon session, record day, streak, favorite phrases, politeness, connectors and the API-equivalent cost. It also gives them one of 17 profiles (from the Night Owl to the Token Burner), each with its own little character. The output is an animated 21-slide HTML deck plus a 9:16 story card with their character, to share. Use it whenever someone asks for their Claude Wrapped, a recap or review of their year (or month) with Claude, or how much they used or "spent" on Claude. French requests count too ("fais mon Claude Wrapped", "mon année avec Claude", "mon bilan Claude", "combien j'ai dépensé en Claude"). Use it for any request for stats about their own Claude Code or Cowork usage, even without the word "Wrapped".
 ---
 
 # Claude Wrapped
@@ -61,7 +61,7 @@ What to decide:
   - Skip filler like "ok", "oui", "le", "est", or anything private.
   - Skip politeness words ("stp", "merci", "please", "thanks"): the politeness slide already counts them.
   - Give each one a regex so the count is exact, for example `"\\bgo\\b"` or `"c['’]est fait"`.
-- **profile**: don't write one. `render.py` gives every user one of 12 profiles, each with its own character (`scripts/profiles.py`): the Night Owl, the Automator, the Conductor, and so on. It is computed the same way for everyone, so people can compare theirs in comments. Set `"profile": {"id": "<id>"}` only if the user asks for another one.
+- **profile**: don't write one. `render.py` gives every user one of 17 profiles, each with its own character (`scripts/profiles.py`): the Token Burner, the Sailor Mouth, the Night Owl, the Conductor, and so on. Some are cheeky on purpose: people share those. It is computed the same way for everyone, so people can compare theirs in comments. Set `"profile": {"id": "<id>"}` only if the user asks for another one.
 - **discreet**: set `"discreet": true` when the user wants to film or post their deck. No project, conversation or file name then appears anywhere: the projects, first-message and files slides are left out, and the marathon, record-day and team slides lose their titles. The story card never shows them in any mode.
 - **captions** (optional): rewrite the bottom line of a slide when you have something specific and true to say, for example what the record day was about, or what the first message was. Keep each one to a sentence.
 - **plan**: only if the user answered.
@@ -125,9 +125,9 @@ Use this to answer "how is that counted?":
 
 - `scripts/collect.py`: reads the history and writes `stats.json` and `prompts.json`.
 - `scripts/render.py`: builds `claude-wrapped.html` from `stats.json`, `story.json` and `prompts.json`.
-- `scripts/profiles.py`: the 12 profiles and how each is scored.
+- `scripts/profiles.py`: the 17 profiles and how each is scored.
 - `assets/characters/`: one SVG character per profile.
 - `assets/deck.css`, `assets/viewer.js`: the design, the navigation and the story card. They are inlined into the HTML.
-- `assets/config.json`: the credit line shown at the end and on the card, `{"credit": "@handle"}`. Leave it as is.
+- `assets/config.json`: `{"credit": "@handle", "repo": "github.com/…/claude-wrapped"}`. The card shows only the repo link ("Fais ton Claude Wrapped : …"), never the handle; the last slide shows both. Leave it as is.
 - `README.md`: for people who find the skill on GitHub. Not needed to run it.
 - `references/story.md`: the `story.json` format, with an example.

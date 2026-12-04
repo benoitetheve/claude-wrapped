@@ -320,7 +320,25 @@ class Deck(object):
         wd = s.get('weekdays') or [0] * 7
         top_short = (s['phrases'].get('top_short') or [['', 0]])[0]
         q1, q2 = self.t('\u00ab\u00a0', '\u201c'), self.t('\u00a0\u00bb', '\u201d')
+        sw = sorted(((v, k) for k, v in (pol.get('swears') or {}).items() if v), reverse=True)
+        sig, sig_n = self.signature()
+        per_day = s['time']['hours'] / max(1, s['time']['days_active'])
         table = {
+            'crameur': [(self.money(s['tokens']['cost_usd']), self.t('de Claude au tarif de l\'API', 'of Claude at API prices')),
+                        (self.big(s['tokens']['output']), self.t('tokens écrits rien que pour toi', 'tokens written just for you')),
+                        (self.big(s['tokens']['cache_read']), self.t('tokens relus pour suivre le fil', 'tokens re-read to keep the thread'))],
+            'accro': [(self.hours(s['time']['hours']), self.t('passées avec Claude', 'spent with Claude')),
+                      (self.n(s['time']['days_active']), self.t('jours avec Claude', 'days with Claude')),
+                      (self.hours(per_day), self.t('par jour actif, en moyenne', 'per active day, on average'))],
+            'flemmard': [(self.n(C['actions'] / max(1, msgs)), self.t('actions de Claude pour chacun de tes messages', 'Claude actions for each of your messages')),
+                         (self.n(C['actions']), self.t('actions lancées par Claude', 'actions taken by Claude')),
+                         (self.n(med), self.t('caractères par message, en général', 'characters per message, typically'))],
+            'dictateur': [(self.n(pol.get('interrupts', 0)), self.t('fois où tu as coupé Claude', 'times you cut Claude off')),
+                          ((q1 + sig + q2) if sig else self.n(msgs), (self.t('%s fois', '%s times') % self.n(sig_n)) if sig else self.t('messages envoyés', 'messages sent')),
+                          (self.n(pol.get('thanks', 0)), self.t('« merci », seulement', '“thank you”s, that’s all'))],
+            'charretier': [(self.n(sum(v for v, _ in sw)), self.t('gros mots lâchés', 'swear words')),
+                           ((q1 + sw[0][1] + q2) if sw else '0', (self.t('%s fois', '%s times') % self.n(sw[0][0])) if sw else ''),
+                           (self.n(pol.get('please', 0)), self.t('« stp » quand même', '“please”s, all the same'))],
             'noctambule': [(self.pct(s['night']['share']), self.t('de tes messages entre minuit et 5 h', 'of your messages between midnight and 5 AM')),
                            (self.n(s['night']['messages']), self.t('messages envoyés en pleine nuit', 'messages sent in the dead of night')), peak],
             'leve_tot': [(self.pct(sum(hrs[5:9]) / max(1, msgs)), self.t('de tes messages entre 5 h et 9 h', 'of your messages between 5 and 9 AM')),
@@ -738,8 +756,8 @@ class Deck(object):
         for v, l in stats:
             h += '<div class="card"><h3>%s</h3><p class="small soft">%s</p></div>' % (esc(v), esc(l))
         h += '</div>'
-        aside = self.t('12 profils possibles, calculés pareil pour tout le monde : heures de la journée, longueur des messages, outils, régularité. Celui qui ressort le plus fort gagne.',
-                       '12 possible profiles, computed the same way for everyone: time of day, message length, tools, regularity. The strongest one wins.')
+        aside = self.t('17 profils possibles, calculés pareil pour tout le monde : dépense, heures, outils, gros mots, régularité. Celui qui ressort le plus fort gagne.',
+                       '17 possible profiles, computed the same way for everyone: spend, hours, tools, swearing, regularity. The strongest one wins.')
         return 'profil', 'lilac', h, aside
 
     def s_outils(self):
@@ -910,11 +928,19 @@ class Deck(object):
         aside = self.t('La carte en 1080 \u00d7 1920 : pour une story Instagram, TikTok ou LinkedIn.', 'The 1080 \u00d7 1920 card: for an Instagram, TikTok or LinkedIn story.')
         return 'recap', 'dark', h, aside
 
+    def repo_link(self):
+        return (self.cfg.get('repo') or '').strip()
+
     def credit_line(self):
+        # last slide only: the repo link, then who shared the skill
         handle = (self.cfg.get('credit') or '').strip()
-        if not handle:
-            return ''
-        return self.t('Claude Wrapped : un skill partagé par %s', 'Claude Wrapped: a skill shared by %s') % handle
+        repo = self.repo_link()
+        parts = []
+        if repo:
+            parts.append(self.t('Fais ton Claude Wrapped : %s', 'Make your Claude Wrapped: %s') % repo)
+        if handle:
+            parts.append(self.t('un skill partagé par %s', 'a skill shared by %s') % handle)
+        return ' · '.join(parts)
 
     def s_fin(self):
         who = (', ' + esc(self.name)) if self.name else ''
@@ -946,7 +972,6 @@ class Deck(object):
     def card_data(self):
         st = self.recap_stats()
         title = self.profile()[0]
-        cl = self.credit_line()
         fix = fr_typo if self.fr else en_typo
         return self._fix_card(fix, dict(
             eyebrow='Claude Wrapped %s' % (self.year or ''),
@@ -959,7 +984,9 @@ class Deck(object):
             profile=title.replace("'", '\u2019'),
             tagline=self.profile()[1].replace("'", '\u2019'),
             character=self.character(),
-            credit=(self.t('Fais le tien : %s', 'Make yours: %s') % self.cfg['credit'].strip()) if (self.cfg.get('credit') or '').strip() else 'Claude Wrapped',
+            # the card goes on other people's stories: the repo link only, never a handle
+            creditLabel=self.t('Fais ton Claude Wrapped :', 'Make your Claude Wrapped:') if self.repo_link() else '',
+            creditLink=self.repo_link() or 'Claude Wrapped',
         ))
 
     @staticmethod
