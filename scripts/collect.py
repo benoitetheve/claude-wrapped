@@ -162,7 +162,7 @@ def read_session_meta():
 
 SKIP_PREFIX = ('<command-', '<local-command', '<task-notification', '<scheduled-task', '<system-reminder',
                'Caveat:', '<bash-', '<side-sessions', '<ci-monitor', '[Request interrupted', '<user-prompt-submit-hook',
-               '<session-start-hook', '<teammate-message', '<channel-message')
+               '<session-start-hook', '<teammate-message', '<channel-message', '[Cross-session delivery notice]')
 EDIT_TOOLS = ('Write', 'Edit', 'MultiEdit', 'NotebookEdit')
 
 
@@ -226,9 +226,11 @@ def process(job):
             if raw.startswith(b'{"type":"'):
                 if not (raw.startswith(b'{"type":"cost-state"') or raw.startswith(b'{"type":"custom-title"')
                         or raw.startswith(b'{"type":"ai-title"') or raw.startswith(b'{"type":"summary"')):
-                    if b'"type":"assistant"' not in raw[:200] and b'"type":"user"' not in raw[:200]:
+                    if (b'"type":"assistant"' not in raw[:200] and b'"type":"user"' not in raw[:200]
+                            and b'"queued_command"' not in raw):
                         continue
-            elif b'"type":"assistant"' not in raw and b'"type":"user"' not in raw:
+            elif (b'"type":"assistant"' not in raw and b'"type":"user"' not in raw
+                    and b'"queued_command"' not in raw):
                 continue
             try:
                 d = json.loads(raw)
@@ -237,6 +239,24 @@ def process(job):
             if not isinstance(d, dict):
                 continue
             t = d.get('type')
+            if t == 'attachment':
+                # a message typed while Claude was still working is stored as a queued_command attachment
+                a = d.get('attachment') or {}
+                kind_ = str((a.get('origin') or {}).get('kind'))
+                if (a.get('type') != 'queued_command' or d.get('isSidechain')
+                        or kind_ not in ('human', 'None') or a.get('commandMode') not in ('prompt', None)):
+                    continue
+                pr = a.get('prompt')
+                if isinstance(pr, list):
+                    pr = '\n'.join(b.get('text') or '' for b in pr if isinstance(b, dict) and b.get('type') == 'text')
+                s = pr.strip() if isinstance(pr, str) else ''
+                if not s or s.startswith(SKIP_PREFIX):
+                    continue
+                when = to_epoch(a.get('timestamp') or d.get('timestamp'))
+                if when:
+                    r['events'].append(('u', when))
+                r['prompts'].append((when, s[:4000], kind_))
+                continue
             if t == 'custom-title':
                 r['title'] = d.get('customTitle') or r['title']
                 continue

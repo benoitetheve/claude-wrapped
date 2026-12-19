@@ -110,7 +110,7 @@ Don't publish, upload or share the deck anywhere unless the user asks. If they w
 ## What the numbers mean
 
 Use this to answer "how is that counted?":
-- **Messages**: what the user typed. It excludes scheduled tasks, system messages, automatic summaries and slash-command plumbing. A message copied into a resumed or forked conversation counts once.
+- **Messages**: what the user typed, including messages sent while Claude was still working (the history stores those as queued commands). It excludes scheduled tasks, system messages, automatic summaries and slash-command plumbing. A message copied into a resumed or forked conversation counts once.
 - **Hours**: every minute in which something happened in at least one non-scheduled conversation. Parallel conversations count once. Gaps over 10 minutes are not counted for per-conversation hours.
 - **Days, streak, peak hour**: based on the computer's local time.
 - **Cost (API value)**:
